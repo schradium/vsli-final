@@ -1,0 +1,7 @@
+@veriflow/iverilog-wasm 0.1.4 | Icarus Verilog / VVP (local WebAssembly)
+PASS: 12000 random bytes (seed c0de4203), 256/256 byte values
+PASS: 8 directed wire words, including K.28.5 at both RD states
+PASS: 120080 serialized bits, continuous framing, maximum run 5
+PASS: peak |bit disparity| = 3; 12008 symbol boundaries at +/-1
+Captured 2040 verified RTL bits in serial_bits.txt
+tb_serial_tx.v:79: $finish called at 1200960000 (1ps)

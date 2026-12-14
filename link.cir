@@ -1,0 +1,51 @@
+* ECE 4203 | 8B/10B link | nominal CMOS
+VStim din 0 PWL FILE="stimulus.pwl"
+VDD vdd 0 {VSupply}
+MP1 q1 din vdd vdd PUNIT L=0.18u W=0.36u
+MN1 q1 din 0 0 NUNIT L=0.18u W=0.18u
+CG1 din 0 0.1f
+MP2 q2 q1 vdd vdd PUNIT L=0.18u W=1.405567545u
+MN2 q2 q1 0 0 NUNIT L=0.18u W=0.7027837727u
+CG2 q1 0 0.3904354293f
+MP3 q3 q2 vdd vdd PUNIT L=0.18u W=5.48783368u
+MN3 q3 q2 0 0 NUNIT L=0.18u W=2.74391684u
+CG3 q2 0 1.524398244f
+MP4 q4 q3 vdd vdd PUNIT L=0.18u W=21.42644699u
+MN4 q4 q3 0 0 NUNIT L=0.18u W=10.71322349u
+CG4 q3 0 5.95179083f
+MP5 q5 q4 vdd vdd PUNIT L=0.18u W=83.65644028u
+MN5 q5 q4 0 0 NUNIT L=0.18u W=41.82822014u
+CG5 q4 0 23.23790008f
+MP6 q6 q5 vdd vdd PUNIT L=0.18u W=326.6243817u
+MN6 q6 q5 0 0 NUNIT L=0.18u W=163.3121909u
+CG6 q5 0 90.72899493f
+MP7 q7 q6 vdd vdd PUNIT L=0.18u W=1275.257307u
+MN7 q7 q6 0 0 NUNIT L=0.18u W=637.6286535u
+CG7 q6 0 354.2381408f
+MP8 drv q7 vdd vdd PUNIT L=0.18u W=4979.056341u
+MN8 drv q7 0 0 NUNIT L=0.18u W=2489.528171u
+CG8 q7 0 1383.071206f
+RW1 drv w1 320
+CW1 w1 0 80f
+RW2 w1 w2 320
+CW2 w2 0 80f
+RW3 w2 w3 320
+CW3 w3 0 80f
+RW4 w3 w4 320
+CW4 w4 0 80f
+RW5 w4 pad 320
+CW5 pad 0 80f
+COff pad 0 {PadCap}
+.param VSupply=1.8 UI=1.0101010101010e-08 PadCap=5.0000000000000e-12
+.param MaxStep={UI/96} StopTime={UI*2040}
+.param StartEnergy={UI*32} StopEnergy={UI*2038}
+.param Nwindow=2006
+.model NUNIT NMOS (LEVEL=1 VTO=0.45 KP=74.074074u LAMBDA=0 CGSO=0 CGDO=0)
+.model PUNIT PMOS (LEVEL=1 VTO=-0.45 KP=37.037037u LAMBDA=0 CGSO=0 CGDO=0)
+.options plotwinsize=0 reltol=0.0001
+.temp 27
+.save V(pad) V(vdd) I(VDD)
+.tran 0 {StopTime} 0 {MaxStep}
+.meas tran SupplyJ INTEG (-V(vdd)*I(VDD)) FROM {StartEnergy} TO {StopEnergy}
+.meas tran EnergyPerBit PARAM SupplyJ/Nwindow
+.end
